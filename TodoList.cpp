@@ -8,6 +8,11 @@ int main() {
     setlocale(LC_ALL, "RU");
 
     std::vector<Task> tasks;
+
+    std::cout << "Загружаем задачи из файла..." << std::endl;
+    loadTasksFromFile(tasks, "tasks.txt");
+
+
     int choice = 0;
 
     std::cout << "=== ПРОСТОЙ МЕНЕДЖЕР ЗАДАЧ ===" << std::endl;
@@ -23,7 +28,8 @@ int main() {
         case 2: showAllTasks(tasks); break;
         case 3:markTaskCompleted(tasks);break;
         case 4:removeTask(tasks);break;
-        case 0:std::cout << "Выход из программы..." << std::endl;break;
+        case 5: saveTasksToFile(tasks, "tasks.txt"); break;
+        case 0: autoSaveOnExit(tasks);  std::cout << "Выход из программы..." << std::endl;break;
         default:std::cout << "Неверный выбор! Попробуйте снова." << std::endl;
         }
 
