@@ -10,7 +10,6 @@ private:
     int priority;
 
 public:
-
     Task();
     Task(const std::string& desc);
     Task(const std::string& desc, int prio);
