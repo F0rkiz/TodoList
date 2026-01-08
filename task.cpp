@@ -37,7 +37,6 @@ void Task::setPriority(int prio) {
 }
 
 void Task::display() const {
-    setlocale(LC_ALL, "RU");
 
     std::cout << "Приоритет: " << priority << " | ";
     std::cout << description;

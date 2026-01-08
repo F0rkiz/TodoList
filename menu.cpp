@@ -4,6 +4,7 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <algorithm>
 
 void displayMenu() {
     std::cout << "\n=== МЕНЮ ===" << std::endl;
@@ -12,6 +13,10 @@ void displayMenu() {
     std::cout << "3. Отметить задачу как выполненную" << std::endl;
     std::cout << "4. Удалить задачу" << std::endl;
     std::cout << "5. Сохранить задачи в файл" << std::endl;
+
+    std::cout << "6. Выполненные задачи" << std::endl;
+    std::cout << "7. Невыполненные задачи" << std::endl;
+
     std::cout << "0. Выход" << std::endl;
 }
 
@@ -34,16 +39,27 @@ void addTask(std::vector<Task>& tasks) {
 }
 
 void showAllTasks(const std::vector<Task>& tasks) {
+    setlocale(LC_ALL, "RU");
 
     if (tasks.empty()) {
         std::cout << "Список задач пуст." << std::endl;
         return;
     }
 
-    std::cout << "\n=== ВАШИ ЗАДАЧИ ===" << std::endl;
-    for (size_t i = 0; i < tasks.size(); i++) {
+    std::vector<Task> sortedTasks = tasks;
+
+    std::sort(sortedTasks.begin(), sortedTasks.end(),
+        [](const Task& a, const Task& b) {
+            if (a.isCompleted() != b.isCompleted()) {
+                return !a.isCompleted();
+            }
+            return a.getPriority() < b.getPriority();
+        });
+
+    std::cout << "\n=== ВАШИ ЗАДАЧИ (сначала невыполненные, потом по важности) ===" << std::endl;
+    for (size_t i = 0; i < sortedTasks.size(); i++) {
         std::cout << i + 1 << ". ";
-        tasks[i].display();
+        sortedTasks[i].display();
     }
 }
 
@@ -150,5 +166,60 @@ void autoSaveOnExit(const std::vector<Task>& tasks) {
 
     if (choice == 'y' || choice == 'Y') {
         saveTasksToFile(tasks, "tasks.txt");
+    }
+}
+
+void showCompletedTasks(const std::vector<Task>& tasks) {
+    setlocale(LC_ALL, "RU");
+
+    std::cout << "\n=== ВЫПОЛНЕННЫЕ ЗАДАЧИ ===" << std::endl;
+    bool found = false;
+    int count = 1;
+
+    for (size_t i = 0; i < tasks.size(); i++) {
+        if (tasks[i].isCompleted()) {
+            std::cout << count++ << ". ";
+            tasks[i].display();
+            found = true;
+        }
+    }
+
+    if (!found) {
+        std::cout << "Нет выполненных задач." << std::endl;
+    }
+    else {
+        std::cout << "Всего выполнено: " << count - 1 << " задач" << std::endl;
+    }
+}
+
+void showPendingTasks(const std::vector<Task>& tasks) {
+
+    std::cout << "\n=== ТЕКУЩИЕ ЗАДАЧИ (не выполнены) ===" << std::endl;
+    bool found = false;
+    int count = 1;
+
+    std::vector<Task> pendingTasks;
+    for (const auto& task : tasks) {
+        if (!task.isCompleted()) {
+            pendingTasks.push_back(task);
+        }
+    }
+
+    std::sort(pendingTasks.begin(), pendingTasks.end(),
+        [](const Task& a, const Task& b) {
+            return a.getPriority() < b.getPriority();
+        });
+
+    for (size_t i = 0; i < pendingTasks.size(); i++) {
+        std::cout << count++ << ". ";
+        pendingTasks[i].display();
+        found = true;
+    }
+
+    if (!found) {
+        std::cout << "Все задачи выполнены! Молодец!" << std::endl;
+    }
+    else {
+        std::cout << "Осталось выполнить: " << count - 1 << " задач" << std::endl;
     }
 }

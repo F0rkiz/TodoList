@@ -13,4 +13,7 @@ void saveTasksToFile(const std::vector<Task>& tasks, const std::string& filename
 void loadTasksFromFile(std::vector<Task>& tasks, const std::string& filename);
 void autoSaveOnExit(const std::vector<Task>& tasks);
 
+void showCompletedTasks(const std::vector<Task>& tasks);
+void showPendingTasks(const std::vector<Task>& tasks);
+
 #endif

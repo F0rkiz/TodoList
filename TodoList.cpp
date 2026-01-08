@@ -26,9 +26,11 @@ int main() {
         switch (choice) {
         case 1: addTask(tasks); break;
         case 2: showAllTasks(tasks); break;
-        case 3:markTaskCompleted(tasks);break;
-        case 4:removeTask(tasks);break;
+        case 3: markTaskCompleted(tasks);break;
+        case 4: removeTask(tasks);break;
         case 5: saveTasksToFile(tasks, "tasks.txt"); break;
+        case 6: showCompletedTasks(tasks); break;
+        case 7: showPendingTasks(tasks); break;
         case 0: autoSaveOnExit(tasks);  std::cout << "Выход из программы..." << std::endl;break;
         default:std::cout << "Неверный выбор! Попробуйте снова." << std::endl;
         }
